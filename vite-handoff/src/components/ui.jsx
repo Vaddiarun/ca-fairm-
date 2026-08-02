@@ -113,8 +113,8 @@ export function CTA({ href, children, variant = "primary", className = "", icon 
 export function Logo({ className = "" }) {
   return (
     <a href="#home" className={`flex items-center group ${className}`}>
-      <span className="flex items-center rounded-xl bg-white px-3 py-1.5 shadow-lg shadow-brand-700/30 transition-transform duration-300 group-hover:scale-105">
-        <img src="/jsk-logo.png" alt="JSK Integrated Consulting logo" className="h-8 w-auto" />
+      <span className="flex items-center rounded-xl bg-white px-3.5 py-2 shadow-lg shadow-brand-700/30 transition-transform duration-300 group-hover:scale-105">
+        <img src="/jsk-logo.png" alt="JSK Integrated Consulting logo" className="h-12 w-auto" />
       </span>
     </a>
   );
