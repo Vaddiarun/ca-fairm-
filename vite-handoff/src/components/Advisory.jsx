@@ -2,9 +2,12 @@ import React from "react";
 import Icon from "./Icon.jsx";
 import { Reveal, CTA, SectionHead } from "./ui.jsx";
 import { ADVISORY } from "../data.js";
-import { wa, buyMsg, BRAND } from "../config.js";
+import { useBuyModal } from "./BuyModal.jsx";
+import { useWhatsAppGate } from "./WhatsAppGate.jsx";
 
 export default function Advisory() {
+  const { openBuyModal } = useBuyModal();
+  const { promptPurchase } = useWhatsAppGate();
   return (
     <section id="advisory" className="relative py-20 md:py-28 px-5">
       <div className="max-w-7xl mx-auto">
@@ -32,9 +35,9 @@ export default function Advisory() {
                   ))}
                 </ul>
                 <div className="mt-5 flex flex-col gap-2">
-                  <CTA href={wa(buyMsg(s.name, s.sub, s.price))} variant="primary" icon="whatsapp" className="w-full text-xs py-2.5">Buy Now</CTA>
-                  <a href={wa(`Hi ${BRAND}, tell me more about ${s.name}.`)} target="_blank" rel="noopener"
-                     className="text-center text-xs font-semibold text-white/45 hover:text-white transition-colors">Know more →</a>
+                  <CTA onClick={() => openBuyModal({ name: s.name, title: s.sub, price: s.price })} variant="primary" icon="arrow" className="w-full text-xs py-2.5">Buy Now</CTA>
+                  <button onClick={promptPurchase}
+                     className="text-center text-xs font-semibold text-white/45 hover:text-white transition-colors">Know more →</button>
                 </div>
               </div>
             </Reveal>

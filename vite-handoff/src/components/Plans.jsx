@@ -2,11 +2,14 @@ import React from "react";
 import Icon from "./Icon.jsx";
 import { Reveal, CTA, CouponPill, SectionHead, ACCENTS } from "./ui.jsx";
 import { ITR_PLANS, WIDE_CARDS } from "../data.js";
-import { wa, buyMsg, BRAND } from "../config.js";
+import { useBuyModal } from "./BuyModal.jsx";
+import { useWhatsAppGate } from "./WhatsAppGate.jsx";
 
 function PlanCard({ p, i }) {
   const a = ACCENTS[p.accent];
   const popular = p.tag === "Popular";
+  const { openBuyModal } = useBuyModal();
+  const { promptPurchase } = useWhatsAppGate();
   return (
     <Reveal delay={i * 90} className="h-full">
       <div className={`card-hover group relative h-full rounded-3xl border bg-navy-900/70 backdrop-blur p-6 flex flex-col
@@ -51,9 +54,9 @@ function PlanCard({ p, i }) {
           </div>
         </div>
         <div className="relative mt-6 pt-2 flex flex-col gap-2.5">
-          <CTA href={wa(buyMsg(p.name, p.title, p.price))} variant={popular ? "gold" : "primary"} icon="whatsapp" className="w-full">Buy Now</CTA>
-          <a href={wa(`Hi ${BRAND}, I'd like to know more about the ${p.name} ITR plan.`)} target="_blank" rel="noopener"
-             className="text-center text-xs font-semibold text-white/50 hover:text-white transition-colors">Know more →</a>
+          <CTA onClick={() => openBuyModal({ name: p.name, title: p.title, price: p.price })} variant={popular ? "gold" : "primary"} icon="arrow" className="w-full">Buy Now</CTA>
+          <button onClick={promptPurchase}
+             className="text-center text-xs font-semibold text-white/50 hover:text-white transition-colors">Know more →</button>
         </div>
       </div>
     </Reveal>
@@ -75,6 +78,8 @@ export default function Plans() {
 }
 
 export function WideCards() {
+  const { openBuyModal } = useBuyModal();
+  const { promptPurchase } = useWhatsAppGate();
   return (
     <section className="relative py-6 md:py-10 px-5">
       <div className="max-w-7xl mx-auto grid gap-5 lg:grid-cols-2">
@@ -103,10 +108,10 @@ export function WideCards() {
                 ))}
               </ul>
               <div className="relative mt-6 flex items-center gap-3 flex-wrap">
-                <CTA href={wa(buyMsg(c.name, c.heading, c.price))} variant="teal" icon="whatsapp">{c.cta}</CTA>
+                <CTA onClick={() => openBuyModal({ name: c.name, title: c.heading, price: c.price })} variant="teal" icon="arrow">{c.cta}</CTA>
                 <CouponPill tone="light" />
-                <a href={wa(`Hi ${BRAND}, tell me more about ${c.name}.`)} target="_blank" rel="noopener"
-                   className="text-xs font-semibold text-white/50 hover:text-white transition-colors">Know more →</a>
+                <button onClick={promptPurchase}
+                   className="text-xs font-semibold text-white/50 hover:text-white transition-colors">Know more →</button>
               </div>
             </div>
           </Reveal>

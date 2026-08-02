@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
 import Icon from "./Icon.jsx";
 import { Logo, CTA } from "./ui.jsx";
-import { wa, BRAND } from "../config.js";
+import { useWhatsAppGate } from "./WhatsAppGate.jsx";
 
 export default function Nav() {
+  const { promptPurchase } = useWhatsAppGate();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -25,7 +26,7 @@ export default function Nav() {
           ))}
         </div>
         <div className="hidden md:block">
-          <CTA href={wa(`Hi ${BRAND}, I'd like to file my ITR / get tax help.`)} variant="teal" icon="whatsapp" className="py-2.5">Chat on WhatsApp</CTA>
+          <CTA onClick={promptPurchase} variant="teal" icon="whatsapp" className="py-2.5">Chat on WhatsApp</CTA>
         </div>
         <button onClick={() => setOpen(!open)} className="md:hidden grid place-items-center w-10 h-10 rounded-lg border border-white/15 text-white">
           <Icon name={open ? "close" : "menu"} className="w-5 h-5" />
@@ -36,7 +37,7 @@ export default function Nav() {
           {links.map(([l, h]) => (
             <a key={h} href={h} onClick={() => setOpen(false)} className="px-3 py-3 rounded-lg text-sm font-semibold text-white/80 hover:bg-white/5">{l}</a>
           ))}
-          <CTA href={wa(`Hi ${BRAND}, I'd like to file my ITR / get tax help.`)} variant="teal" icon="whatsapp" className="mt-2 w-full">Chat on WhatsApp</CTA>
+          <CTA onClick={() => { setOpen(false); promptPurchase(); }} variant="teal" icon="whatsapp" className="mt-2 w-full">Chat on WhatsApp</CTA>
         </div>
       </div>
     </header>

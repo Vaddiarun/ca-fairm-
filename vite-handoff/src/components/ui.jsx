@@ -86,11 +86,23 @@ export function CTA({ href, children, variant = "primary", className = "", icon 
     gold: "bg-gradient-to-r from-gold-400 to-gold-300 text-navy-950 shadow-lg shadow-gold/30",
     ghost: "border border-white/20 text-white hover:bg-white/10 backdrop-blur",
   };
+  const cls = `btn-press inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-all ${styles[variant]} ${className}`;
+  if (!href) {
+    return (
+      <button
+        ref={ref} type="button" onClick={onClick}
+        onMouseMove={onMove} onMouseLeave={reset}
+        className={cls}>
+        {children}
+        {icon && <Icon name={icon} className="w-4 h-4" />}
+      </button>
+    );
+  }
   return (
     <a
       ref={ref} href={href} target={href?.startsWith("http") ? "_blank" : undefined} rel="noopener" onClick={onClick}
       onMouseMove={onMove} onMouseLeave={reset}
-      className={`btn-press inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-all ${styles[variant]} ${className}`}>
+      className={cls}>
       {children}
       {icon && <Icon name={icon} className="w-4 h-4" />}
     </a>
@@ -100,15 +112,9 @@ export function CTA({ href, children, variant = "primary", className = "", icon 
 /* ---- wordmark ---- */
 export function Logo({ className = "" }) {
   return (
-    <a href="#home" className={`flex items-center gap-2.5 group ${className}`}>
-      <img
-        src="/jsk-logo.svg"
-        alt="JSK Associates logo"
-        className="w-11 h-11 rounded-xl shadow-lg shadow-brand-700/40 transition-transform duration-300 group-hover:scale-105"
-      />
-      <span className="leading-tight">
-        <span className="block font-display font-extrabold tracking-tight text-white text-[15px]">JSK Associates</span>
-        <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-400">Consulting Pvt</span>
+    <a href="#home" className={`flex items-center group ${className}`}>
+      <span className="flex items-center rounded-xl bg-white px-3 py-1.5 shadow-lg shadow-brand-700/30 transition-transform duration-300 group-hover:scale-105">
+        <img src="/jsk-logo.png" alt="JSK Integrated Consulting logo" className="h-8 w-auto" />
       </span>
     </a>
   );

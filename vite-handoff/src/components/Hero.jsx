@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import Icon from "./Icon.jsx";
 import { Reveal, Counter, CTA } from "./ui.jsx";
 import { HERO_BADGES } from "../data.js";
-import { wa, BRAND, BRAND_FULL, WA_NUMBER } from "../config.js";
+import { BRAND, BRAND_FULL, WA_NUMBER } from "../config.js";
+import { useWhatsAppGate } from "./WhatsAppGate.jsx";
 
 export function CallbackForm() {
   const [phone, setPhone] = useState("");
@@ -20,12 +21,12 @@ export function CallbackForm() {
       <label className="block mt-5 text-xs font-bold uppercase tracking-wider text-white/50">Phone Number</label>
       <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-white/15 bg-navy-950/50 px-3 focus-within:border-teal-400 transition-colors">
         <Icon name="phone" className="w-4 h-4 text-teal-400" />
-        <input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" placeholder="Your contact number" className="w-full bg-transparent py-3 text-sm outline-none placeholder:text-white/30" />
+        <input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" placeholder="Your contact number" className="w-full bg-transparent py-3 text-sm text-white outline-none placeholder:text-white/30" />
       </div>
       <label className="block mt-4 text-xs font-bold uppercase tracking-wider text-white/50">Email ID</label>
       <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-white/15 bg-navy-950/50 px-3 focus-within:border-teal-400 transition-colors">
         <Icon name="mail" className="w-4 h-4 text-teal-400" />
-        <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="Your email ID" className="w-full bg-transparent py-3 text-sm outline-none placeholder:text-white/30" />
+        <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="Your email ID" className="w-full bg-transparent py-3 text-sm text-white outline-none placeholder:text-white/30" />
       </div>
       <button type="submit" className="btn-press mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-500 to-teal-400 py-3.5 text-sm font-bold text-navy-950 shadow-lg shadow-teal/30 hover:shadow-teal/50 transition-shadow">
         <Icon name="whatsapp" className="w-4 h-4" /> Request a Callback
@@ -36,6 +37,7 @@ export function CallbackForm() {
 }
 
 export default function Hero() {
+  const { promptPurchase } = useWhatsAppGate();
   return (
     <section id="home" className="relative overflow-hidden pt-32 md:pt-40 pb-20 px-5">
       <div className="pointer-events-none absolute inset-0 -z-10">
@@ -66,7 +68,7 @@ export default function Hero() {
           <Reveal delay={240}>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <CTA href="#plans" icon="arrow" variant="primary" className="text-base px-6 py-3.5">View ITR Plans</CTA>
-              <CTA href={wa(`Hi ${BRAND}, I'd like to file my ITR. Please help.`)} icon="whatsapp" variant="ghost" className="text-base px-6 py-3.5">File on WhatsApp</CTA>
+              <CTA onClick={promptPurchase} icon="whatsapp" variant="ghost" className="text-base px-6 py-3.5">File on WhatsApp</CTA>
             </div>
           </Reveal>
 

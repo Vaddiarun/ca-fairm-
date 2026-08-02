@@ -45,3 +45,5 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; background: #04101F; }
 
 .no-scrollbar::-webkit-scrollbar { display:none; }
 .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+
+@keyframes modalIn { from { opacity:0; transform: translateY(12px) scale(.98); } to { opacity:1; transform: none; } }
