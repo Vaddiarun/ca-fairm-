@@ -1,10 +1,10 @@
 // ─── Auth helpers ──────────────────────────────────────────────────────────
-// Backend: http://localhost:5000 (update to deployed URL when live)
+// Backend: https://payment-razor.onrender.com (Deployed URL)
 // Admin:   admin@jsk.com / Admin@123  |  Token expires: 8h
 // Phone:   Send as 9876543210 — backend auto-adds +91
 // Amount:  Send in rupees (e.g. 999 for ₹999) — backend converts to paise
 
-const API_BASE = "http://localhost:5000";
+const API_BASE = "https://payment-razor.onrender.com";
 const TOKEN_KEY = "jsk_admin_token";
 
 // ── Storage ────────────────────────────────────────────────────────────────
