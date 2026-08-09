@@ -111,8 +111,9 @@ export function CTA({ href, children, variant = "primary", className = "", icon 
 
 /* ---- wordmark ---- */
 export function Logo({ className = "" }) {
+  const isHomepage = typeof window !== "undefined" && window.location.pathname === "/";
   return (
-    <a href="#home" className={`flex items-center group ${className}`}>
+    <a href={isHomepage ? "#home" : "/"} className={`flex items-center group ${className}`}>
       <span className="flex items-center rounded-xl bg-white px-3.5 py-2 shadow-lg shadow-brand-700/30 transition-transform duration-300 group-hover:scale-105">
         <img src="/jsk-logo.png" alt="JSK Integrated Consulting logo" className="h-12 w-auto" />
       </span>

@@ -11,8 +11,17 @@ import { WhatsAppGateProvider } from "./components/WhatsAppGate.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
+import ServiceDetailPage from "./pages/ServiceDetailPage.jsx";
+import { 
+  NewServicesSection, 
+  CustomerNeedSection, 
+  WhoWeServeSection, 
+  WhyJskaSection, 
+  HowItWorksSection, 
+  FinalCtaSection 
+} from "./components/HomepageSections.jsx";
 
-// ── Public landing page (unchanged) ─────────────────────────────────────────
+// ── Public landing page ─────────────────────────────────────────────────────
 function LandingPage() {
   return (
     <WhatsAppGateProvider>
@@ -22,10 +31,19 @@ function LandingPage() {
           <main>
             <Hero />
             <Marquee />
+            
+            <NewServicesSection />
+            <CustomerNeedSection />
+            <WhoWeServeSection />
+            <HowItWorksSection />
+            <WhyJskaSection />
+
             <Plans />
             <WideCards />
             <Advisory />
             <WhyUs />
+            
+            <FinalCtaSection />
             <Contact />
           </main>
           <Footer />
@@ -42,6 +60,16 @@ export default function App() {
       <Routes>
         {/* Public */}
         <Route path="/" element={<LandingPage />} />
+        <Route
+          path="/services/:serviceId"
+          element={
+            <WhatsAppGateProvider>
+              <BuyModalProvider>
+                <ServiceDetailPage />
+              </BuyModalProvider>
+            </WhatsAppGateProvider>
+          }
+        />
 
         {/* Admin auth */}
         <Route path="/admin/login" element={<LoginPage />} />

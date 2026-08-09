@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import Icon from "./Icon.jsx";
 import { Logo, CTA } from "./ui.jsx";
 import { useWhatsAppGate } from "./WhatsAppGate.jsx";
@@ -18,7 +18,16 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const links = [["Plans", "#plans"], ["Advisory", "#advisory"], ["Why Us", "#why"], ["Contact", "#contact"]];
+  const serviceLinks = [
+    { label: "Home", path: "/" },
+    { label: "Income Tax", path: "/services/income-tax" },
+    { label: "GST", path: "/services/gst" },
+    { label: "ROC & MCA", path: "/services/roc" },
+    { label: "Accounting", path: "/services/accounting" },
+    { label: "HR & Payroll", path: "/services/hr" },
+    { label: "Insurance", path: "/services/insurance" },
+    { label: "Loans", path: "/services/loans" }
+  ];
 
   return (
     <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? "bg-navy-950/85 backdrop-blur-xl border-b border-white/10 py-3" : "py-5"}`}>
@@ -26,17 +35,21 @@ export default function Nav() {
         <Logo />
 
         {/* Desktop nav links */}
-        <div className="hidden md:flex items-center gap-1">
-          {links.map(([l, h]) => (
-            <a key={h} href={h} className="relative px-4 py-2 text-sm font-semibold text-white/70 hover:text-white transition-colors group">
-              {l}
-              <span className="absolute left-4 right-4 -bottom-0.5 h-0.5 bg-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-            </a>
+        <div className="hidden lg:flex items-center gap-1.5">
+          {serviceLinks.map((link) => (
+            <Link
+              key={link.path}
+              to={link.path}
+              className="relative px-3.5 py-2 text-sm font-semibold text-white/70 hover:text-white transition-colors group"
+            >
+              {link.label}
+              <span className="absolute left-3.5 right-3.5 -bottom-0.5 h-0.5 bg-teal-400 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+            </Link>
           ))}
         </div>
 
         {/* Desktop right side */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           {/* Admin Dashboard button */}
           <button
             id="nav-admin-dashboard"
@@ -61,16 +74,23 @@ export default function Nav() {
         </div>
 
         {/* Mobile hamburger */}
-        <button onClick={() => setOpen(!open)} className="md:hidden grid place-items-center w-10 h-10 rounded-lg border border-white/15 text-white">
+        <button onClick={() => setOpen(!open)} className="lg:hidden grid place-items-center w-10 h-10 rounded-lg border border-white/15 text-white">
           <Icon name={open ? "close" : "menu"} className="w-5 h-5" />
         </button>
       </nav>
 
       {/* Mobile menu */}
-      <div className={`md:hidden overflow-hidden transition-all duration-300 ${open ? "max-h-96" : "max-h-0"}`}>
+      <div className={`lg:hidden overflow-hidden transition-all duration-300 ${open ? "max-h-[35rem]" : "max-h-0"}`}>
         <div className="px-5 pt-3 pb-5 flex flex-col gap-1 bg-navy-950/95 backdrop-blur-xl border-t border-white/10">
-          {links.map(([l, h]) => (
-            <a key={h} href={h} onClick={() => setOpen(false)} className="px-3 py-3 rounded-lg text-sm font-semibold text-white/80 hover:bg-white/5">{l}</a>
+          {serviceLinks.map((link) => (
+            <Link
+              key={link.path}
+              to={link.path}
+              onClick={() => setOpen(false)}
+              className="px-3 py-3 rounded-lg text-sm font-semibold text-white/80 hover:bg-white/5"
+            >
+              {link.label}
+            </Link>
           ))}
 
           {/* Admin Dashboard — mobile */}
