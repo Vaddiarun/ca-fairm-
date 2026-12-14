@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Send, Check, Loader2 } from 'lucide-react'
 import { company, leadForm } from '../data/site'
 
-const needs = ['Web or mobile app', 'AI agent or chatbot', 'Automation', 'UI / UX design', 'IoT or embedded', 'SAP / enterprise', 'Something else']
+const needs = ['Web or mobile app', 'AI agent or chatbot', 'Automation', 'UI / UX design', 'IoT or embedded', 'SAP / enterprise', 'IT or SAP resources for my team', 'Something else']
 const times = ['Today', 'Tomorrow morning', 'Tomorrow evening', 'Any time this week']
 
 const isEmail = (v) => /^\S+@\S+\.\S+$/.test(v)
@@ -19,12 +19,15 @@ const steps = {
   details: { q: 'In a line or two, tell us a bit more. (Optional, type “skip” to skip)', input: 'text', placeholder: 'e.g. A delivery app for our restaurant', check: () => true },
   time: { q: 'When is a good time for our team to call you?', chips: times },
 }
-const order = ['name', 'contact', 'need', 'details', 'time']
+const baseOrder = ['name', 'contact', 'need', 'details', 'time']
 
-export default function BookingChat({ onBack }) {
-  const [data, setData] = useState({})
+export default function BookingChat({ onBack, presetNeed = '' }) {
+  // When opened from "Request profiles", the need is already known, so that question is skipped
+  const order = presetNeed ? baseOrder.filter((k) => k !== 'need') : baseOrder
+  const firstQ = presetNeed ? 'Happy to help you find the right people. What’s your name?' : steps.name.q
+  const [data, setData] = useState(presetNeed ? { need: presetNeed } : {})
   const [stepIdx, setStepIdx] = useState(0)
-  const [msgs, setMsgs] = useState([{ from: 'bot', text: steps.name.q }])
+  const [msgs, setMsgs] = useState([{ from: 'bot', text: firstQ }])
   const [value, setValue] = useState('')
   const [error, setError] = useState('')
   const [status, setStatus] = useState('asking') // asking | review | sending | sent | failed
@@ -97,7 +100,7 @@ export default function BookingChat({ onBack }) {
       <div className="flex items-center gap-2 border-b border-line pb-3">
         <button onClick={onBack} className="grid h-9 w-9 place-items-center rounded-md text-slate-500 hover:bg-mist" aria-label="Back to menu"><ArrowLeft size={18} /></button>
         <div>
-          <p className="text-[15px] font-semibold leading-tight">Book a free consultation</p>
+          <p className="text-[15px] font-semibold leading-tight">{presetNeed ? 'Request profiles' : 'Book a free consultation'}</p>
           <p className="text-[12px] text-slate-500">Takes under a minute</p>
         </div>
       </div>
@@ -141,7 +144,7 @@ export default function BookingChat({ onBack }) {
             <label htmlFor="bot-input" className="sr-only">{typeof step.q === 'string' ? step.q : 'Your answer'}</label>
             <input
               id="bot-input" ref={input} value={value} onChange={(e) => { setValue(e.target.value); setError('') }}
-              placeholder={step.placeholder} autoComplete={key === 'name' ? 'name' : 'off'}
+              placeholder={key === 'details' && presetNeed ? 'e.g. 2 React developers, 3+ years, 6 months' : step.placeholder} autoComplete={key === 'name' ? 'name' : 'off'}
               className="min-w-0 flex-1 rounded-md border border-slate-300 px-3 py-2.5 text-[16px] outline-none focus:border-blue focus:ring-4 focus:ring-blue/15"
               aria-invalid={!!error} aria-describedby="bot-err"
             />
@@ -153,7 +156,7 @@ export default function BookingChat({ onBack }) {
 
       {(status === 'review' || status === 'sending') && (
         <div className="grid grid-cols-2 gap-2 border-t border-line pt-3">
-          <button onClick={() => { setData({}); setStepIdx(0); setMsgs([{ from: 'bot', text: steps.name.q }]); setStatus('asking') }} className="min-h-11 rounded-md border border-line text-[14px] hover:border-ink" disabled={status === 'sending'}>Start over</button>
+          <button onClick={() => { setData(presetNeed ? { need: presetNeed } : {}); setStepIdx(0); setMsgs([{ from: 'bot', text: firstQ }]); setStatus('asking') }} className="min-h-11 rounded-md border border-line text-[14px] hover:border-ink" disabled={status === 'sending'}>Start over</button>
           <button onClick={send} disabled={status === 'sending'} className="flex min-h-11 items-center justify-center gap-2 rounded-md bg-blue text-[14px] font-medium text-white hover:bg-blue-dark disabled:opacity-70">
             {status === 'sending' ? <><Loader2 size={16} className="animate-spin" />Sending…</> : 'Send request'}
           </button>

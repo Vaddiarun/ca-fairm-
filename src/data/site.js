@@ -23,6 +23,7 @@ export const company = {
 export const nav = [
   { label: 'Capabilities', href: '#capabilities' },
   { label: 'Work', href: '#work' },
+  { label: 'Skill pooling', href: '#skill-pooling' },
   { label: 'Approach', href: '#approach' },
   { label: 'Partners', href: '#partners' },
   { label: 'Company', href: '#company' },
@@ -58,6 +59,11 @@ export const capabilities = [
     name: 'Cloud, DevOps & automation',
     text: 'Deployment, monitoring and workflow automation (reminders, reports and data sync) that remove manual work.',
     stack: 'Google Cloud · AWS · Docker · CI/CD · SMS & voice APIs',
+  },
+  {
+    name: 'IT & SAP skill pooling',
+    text: 'Need extra hands? We provide every role you need, from full-stack, mobile and AI engineers to SAP consultants, QA and DevOps. Pre-vetted, on contract or as a dedicated team, ready to start quickly and scaled up or down as you need.',
+    stack: 'Full-stack (React · Node.js · Java · Python · .NET) · Mobile · AI / ML · Data · SAP ABAP · FICO · MM · SD · Basis · QA · DevOps · UI / UX',
   },
 ]
 
@@ -139,6 +145,8 @@ export const briefs = [
   'An AI assistant trained on company documents',
   'A redesign of a product customers find hard to use',
   'Automated reminders, reports and follow-ups',
+  'Two full-stack developers for six months',
+  'SAP ABAP and FICO consultants for an S/4HANA rollout',
 ]
 
 export const approach = [
@@ -173,8 +181,8 @@ export const partners = [
 // 1. Go to https://web3forms.com, enter hr@jskacpl.com and get the access key sent to that inbox.
 // 2. Add it as VITE_WEB3FORMS_KEY in Vercel. Requests then arrive at hr@jskacpl.com automatically.
 export const leadForm = {
-  // Set VITE_WEB3FORMS_KEY in Vercel (or in a local .env file). See .env.example.
-  accessKey: import.meta.env.VITE_WEB3FORMS_KEY || '',
+  // Public key (safe in browser code). VITE_WEB3FORMS_KEY in Vercel or .env overrides it if set.
+  accessKey: import.meta.env.VITE_WEB3FORMS_KEY || '42444e8d-784a-469c-8c5d-166b48f23222',
 }
 
 // Floating robot assistant
@@ -182,3 +190,45 @@ export const robot = {
   side: 'right', // 'right' or 'left': where the robot starts
   draggable: true, // desktop visitors can drag it to the other side
 }
+
+// Auto-sliding "vision" section under the hero.
+// For each slide, put photos in public/images/ and set main / small (e.g. './images/ai-main.jpg').
+// Leave a photo empty to show the built-in illustration instead.
+// Wrap words in **double stars** to make them bold. mainPos / smallPos (optional) choose which part of a photo stays visible.
+export const visionSlides = [
+  {
+    title: 'Your idea. Our engineering.',
+    text: [
+      'JSK Associates Consulting is a **hands-on technology partner** for businesses that want software to drive real results. With skills across full-stack development, AI, UI/UX, IoT and SAP, we turn a rough idea into a product your customers actually use.',
+      'We keep things simple: a clear plan, a fixed price, a working demo every week, and a team that stays with you after launch.',
+    ],
+    cta: { label: 'About us', href: '#company' },
+    main: './images/vision-main.jpg', mainAlt: 'Growth path with milestones reaching a goal', mainPos: '60% 50%',
+    small: './images/vision-small.jpg', smallAlt: 'A software team working together',
+    art: 'growth', smallArt: 'ship',
+  },
+  {
+    title: 'AI that does real work.',
+    text: [
+      'Our AI agents and chatbots **answer customers, book appointments and update your systems** on their own, on WhatsApp, your website or a phone call.',
+      'Automations take care of reminders, follow-ups and reports, so your team gets **hours back every week** and nothing slips through the cracks.',
+    ],
+    cta: { label: 'See our AI work', href: '#work' },
+    main: './images/ai-main.jpg', mainAlt: 'A hand touching a glowing AI network with chat bubbles', mainPos: '70% 50%',
+    small: './images/ai-small.jpg', smallAlt: 'A customer confirming a booking through an AI chat assistant',
+    art: 'ai', smallArt: 'chat',
+  },
+  {
+    title: 'Built to scale, supported for years.',
+    text: [
+      'From cloud platforms to **IoT devices and SAP integrations**, we build systems that stay fast, secure and reliable as your business grows.',
+      'After launch we monitor, maintain and improve, and your **code, cloud and data always stay yours**.',
+    ],
+    cta: { label: 'Our capabilities', href: '#capabilities' },
+    main: './images/scale-main.jpg', mainAlt: 'A cloud connected to a phone, a chip, servers and a factory',
+    small: './images/scale-small.jpg', smallAlt: 'An engineer checking a system monitoring dashboard next to an IoT board',
+    art: 'cloud', smallArt: 'monitor',
+  },
+]
+
+export const visionAutoplayMs = 6000 // time per slide

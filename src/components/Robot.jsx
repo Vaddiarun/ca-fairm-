@@ -7,6 +7,7 @@ import BookingChat from './BookingChat'
 const sectionLines = {
   capabilities: 'Engineering, AI, design, IoT and SAP, all under one team.',
   work: 'Here are products our team has designed and built.',
+  'skill-pooling': 'Need extra people? We supply IT and SAP talent too.',
   approach: 'Every project has a fixed scope, a fixed price and weekly demos.',
   partners: 'For large SAP programmes we work with Ladera Technology.',
   company: 'Meet the team behind JSK.',
@@ -30,6 +31,7 @@ export default function Robot() {
   const drag = useRef({ on: false, startX: 0, x: 0, moved: false })
   const [open, setOpen] = useState(false)
   const [mode, setMode] = useState('menu')
+  const [presetNeed, setPresetNeed] = useState('')
   const [up, setUp] = useState(false)
   // Open the panel upwards when the robot is in the lower half of the screen
   useEffect(() => {
@@ -122,6 +124,18 @@ export default function Robot() {
     return () => { clearTimeout(hello); clearTimeout(hide); io.disconnect() }
   }, [])
 
+  // Other parts of the page can open the booking chat, e.g. "Request profiles"
+  useEffect(() => {
+    const onBook = (e) => {
+      setPresetNeed(e.detail?.need || '')
+      setBubble('')
+      setMode('chat')
+      setOpen(true)
+    }
+    window.addEventListener('jsk:book', onBook)
+    return () => window.removeEventListener('jsk:book', onBook)
+  }, [])
+
   // Esc closes the menu
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); setMode('menu') } }
@@ -177,7 +191,7 @@ export default function Robot() {
       {/* quick menu */}
       {open && (
         <div role="dialog" aria-label="JSK assistant menu" className={`robot-pop absolute bottom-full mb-3 ${left ? 'left-0 md:left-full md:right-auto md:ml-3' : 'right-0 md:right-full md:mr-3'} ${mode === 'chat' ? 'w-[min(22rem,calc(100vw-2rem))]' : 'w-[min(19rem,calc(100vw-2rem))]'} rounded-lg border border-line bg-white p-4 shadow-[0_20px_50px_-16px_rgba(13,14,24,.3)] md:mb-0 ${up ? 'md:bottom-0 md:top-auto' : 'md:bottom-auto md:top-0'}`}>
-          {mode === 'chat' ? <BookingChat onBack={() => setMode('menu')} /> : (<>
+          {mode === 'chat' ? <BookingChat key={presetNeed || 'general'} presetNeed={presetNeed} onBack={() => { setPresetNeed(''); setMode('menu') }} /> : (<>
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="font-serif text-[20px] font-medium leading-tight">How can we help?</p>
@@ -194,7 +208,7 @@ export default function Robot() {
               </li>
             ))}
             <li>
-              <button onClick={() => setMode('chat')} className="flex min-h-11 w-full items-center justify-between rounded-md bg-blue px-3 text-[15px] font-medium text-white hover:bg-blue-dark">
+              <button onClick={() => { setPresetNeed(''); setMode('chat') }} className="flex min-h-11 w-full items-center justify-between rounded-md bg-blue px-3 text-[15px] font-medium text-white hover:bg-blue-dark">
                 Book a free consultation<ArrowRight size={16} aria-hidden="true" />
               </button>
             </li>

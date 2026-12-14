@@ -1,8 +1,10 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import Vision from './components/Vision'
 import Capabilities from './components/Capabilities'
 import Work from './components/Work'
 import Briefs from './components/Briefs'
+import SkillPool from './components/SkillPool'
 import Approach from './components/Approach'
 import Company from './components/Company'
 import Partners from './components/Partners'
@@ -17,9 +19,11 @@ export default function App() {
       <Navbar />
       <main id="main">
         <Hero />
+        <Vision />
         <Capabilities />
         <Work />
         <Briefs />
+        <SkillPool />
         <Approach />
         <Partners />
         <Company />

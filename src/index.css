@@ -40,3 +40,17 @@ body { @apply bg-white text-ink font-sans antialiased; overflow-x: clip; }
 @keyframes robot-led { 0%,100% { opacity: 1 } 50% { opacity: .5 } }
 @keyframes robot-hop { 0% { transform: translateY(0) } 40% { transform: translateY(-8px) } 100% { transform: translateY(0) } }
 @keyframes robot-pop { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }
+
+/* vision carousel progress bar */
+@keyframes vision-progress { from { width: 0 } to { width: 100% } }
+.vision-progress { animation: vision-progress linear forwards; }
+
+/* skill pooling role strips */
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee-track { animation: marquee 45s linear infinite; }
+.marquee-reverse { animation-direction: reverse; animation-duration: 50s; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(calc(-50% - 6px)) } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { flex-wrap: wrap; width: auto; justify-content: center; padding-inline: 20px; }
+}
