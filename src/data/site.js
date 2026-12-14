@@ -1,0 +1,184 @@
+// ─────────────────────────────────────────────────────────────
+// All website content lives here. Edit text, projects and
+// contact details in this one file.
+// ─────────────────────────────────────────────────────────────
+
+export const company = {
+  name: 'JSK Associates Consulting',
+  legalName: 'JSK Associates Consulting Private Limited',
+  cin: 'U70200TS2026PTC211634',
+  founded: 2026,
+  email: 'jska.cpl@gmail.com',
+  hrEmail: 'hr@jskacpl.com',
+  phone: '+91 90301 58713', // TODO: confirm this is the client-enquiry number
+  phoneHref: 'tel:+919030158713',
+  whatsappHref: 'https://wa.me/919030158713',
+  address: [
+    'D.No. C3-300, Ground Floor, Vayuputra Nilayam',
+    'HUDA, Tirumalagiri, Chandanagar',
+    'Hyderabad 500050, Telangana, India',
+  ],
+}
+
+export const nav = [
+  { label: 'Capabilities', href: '#capabilities' },
+  { label: 'Work', href: '#work' },
+  { label: 'Approach', href: '#approach' },
+  { label: 'Partners', href: '#partners' },
+  { label: 'Company', href: '#company' },
+]
+
+export const capabilities = [
+  {
+    name: 'Full-stack engineering',
+    text: 'Web platforms, SaaS products and mobile apps, from database to interface, built to run in production.',
+    stack: 'React · Next.js · React Native · Node.js · Python · FastAPI · PostgreSQL',
+  },
+  {
+    name: 'AI engineering',
+    text: 'AI agents, chatbots, voice bots and document intelligence that plug into your data and act on it, with people in the loop where it matters.',
+    stack: 'LLMs · RAG · Tool calling · LangChain · WhatsApp & voice',
+  },
+  {
+    name: 'UI / UX design',
+    text: 'Research, flows, wireframes and polished interfaces that make complex products feel simple to use.',
+    stack: 'Figma · Design systems · Prototyping · Usability testing',
+  },
+  {
+    name: 'IoT & embedded systems',
+    text: 'Firmware, sensors and connected devices, with the cloud dashboards and alerts that turn their data into decisions.',
+    stack: 'ESP32 · Arduino · Raspberry Pi · MQTT · Embedded C',
+  },
+  {
+    name: 'SAP & enterprise',
+    text: 'SAP consulting, custom development and integration of SAP with web apps, CRMs and third-party systems.',
+    stack: 'SAP S/4HANA · ABAP · Fiori · SAP BTP · REST / OData',
+  },
+  {
+    name: 'Cloud, DevOps & automation',
+    text: 'Deployment, monitoring and workflow automation (reminders, reports and data sync) that remove manual work.',
+    stack: 'Google Cloud · AWS · Docker · CI/CD · SMS & voice APIs',
+  },
+]
+
+export const work = {
+  courtlife: {
+    name: 'Court Life',
+    sector: 'Legal technology',
+    title: 'Case management that never lets an advocate miss a hearing',
+    text: 'Law firms were tracking cases in diaries and spreadsheets. Court Life gives every firm one place to manage cases by CNR number, assign work to its team, and remind clients automatically before each hearing.',
+    points: [
+      'Password-free sign-in with mobile OTP',
+      'Firms self-register and manage their own teams',
+      'Automated SMS and voice-call hearing reminders',
+      'Live in production on Google Cloud',
+    ],
+    stack: ['React', 'Python FastAPI', 'Google Cloud', 'SMS & voice APIs'],
+  },
+  gohomeyy: {
+    name: 'GoHomeyy',
+    sector: 'Food & consumer marketplace',
+    // TODO: confirm GoHomeyy description
+    title: 'Two apps connecting home chefs with the people who love their food',
+    text: 'GoHomeyy is a marketplace for home-cooked meals. We designed and built both sides: a customer app to discover nearby home chefs and order, and a chef app to run the kitchen, accept orders and track earnings.',
+    points: [
+      'Customer app: discover, order and track in real time',
+      'Chef app: menus, order queue and daily earnings',
+      'OTP login, notifications and secure payments',
+      'Shared cloud backend for both apps',
+    ],
+    stack: ['React Native', 'Node.js', 'Cloud backend', 'Payments'],
+  },
+  assist: {
+    name: 'JSK Assist',
+    sector: 'AI agent · In-house product',
+    title: 'An AI support agent that answers, looks things up and takes action',
+    text: 'Our in-house AI agent for businesses. It answers customers on WhatsApp and the website, checks orders and appointments in your systems, books and updates records, and hands over to a person when a conversation needs one.',
+    points: [
+      'Works on WhatsApp, the website and voice',
+      'Connects to CRMs, ERPs and spreadsheets',
+      'Takes actions, not just answers',
+      'Hands over to your team with full context',
+    ],
+    stack: ['LLMs', 'Python', 'RAG', 'WhatsApp API'],
+  },
+  flow: {
+    name: 'JSK Flow',
+    sector: 'AI agent automation',
+    title: 'AI agents that run your repetitive business workflows end to end',
+    text: 'An automation platform where AI agents handle multi-step work on their own: qualifying new leads, reading invoices, following up on payments and updating every system along the way. Teams set up a workflow once and the agents run it every day.',
+    points: [
+      'Visual workflows with AI decision steps',
+      'Triggers from forms, email, WhatsApp and schedules',
+      'Connects to CRMs, sheets, accounting and calendars',
+      'Full run history with human approval where needed',
+    ],
+    stack: ['Python', 'LLMs', 'Workflow engine', 'REST & webhooks'],
+  },
+  hr: {
+    name: 'HR Portal',
+    sector: 'HR & people operations',
+    title: 'One portal for attendance, leave, payroll and hiring, with an AI HR assistant',
+    text: 'A complete HR portal for growing companies. Employees mark attendance, apply for leave and download payslips. HR approves requests, runs payroll and tracks hiring. Its built-in AI assistant answers policy and leave questions instantly.',
+    points: [
+      'Attendance, leave and holiday calendars',
+      'Payroll runs and downloadable payslips',
+      'Recruitment pipeline and employee onboarding',
+      'AI assistant for HR policy and leave questions',
+    ],
+    stack: ['React', 'Node.js', 'PostgreSQL', 'LLMs'],
+  },
+}
+
+export const briefs = [
+  'A customer and partner app for a marketplace',
+  'A WhatsApp bot that takes orders and bookings',
+  'An internal dashboard that replaces spreadsheets',
+  'Sensor monitoring for a factory floor or farm',
+  'SAP integration with an e-commerce store',
+  'An AI assistant trained on company documents',
+  'A redesign of a product customers find hard to use',
+  'Automated reminders, reports and follow-ups',
+]
+
+export const approach = [
+  { when: 'Week 1', title: 'Understand', text: 'A free working session on your business and users. We say plainly what to build first, and what not to build at all.' },
+  { when: 'Week 2', title: 'Plan & design', text: 'Clickable designs, a written scope, a timeline and a fixed price, agreed before any code is written.' },
+  { when: 'Weeks 3 onwards', title: 'Build in the open', text: 'Short cycles with a working demo every week, so you see progress and can change direction early.' },
+  { when: 'Launch & after', title: 'Ship & support', text: 'We deploy, monitor and keep improving. Code, cloud accounts and data are yours from day one.' },
+]
+
+export const leadership = [
+  { name: 'Sai Hari Kishore Babu Kuruba', role: 'Director · Sales', phone: '+91 83096 06393' },
+  { name: 'Rajesh Kumar Soda', role: 'Director', phone: '' },
+  { name: 'Arun Kumar Vaddi', role: 'Head of Sales', phone: '+91 79897 59695' },
+  { name: 'Chinnarayudu', role: 'Business Development & Project Manager', phone: '+91 86882 61165' },
+  { name: 'Bhavith', role: 'Sales & Business Development', phone: '+91 70137 57687' },
+]
+
+// Shown in the Contact section
+export const salesContact = { name: 'Arun Kumar Vaddi', role: 'Head of Sales', phone: '+91 79897 59695' }
+
+export const partners = [
+  {
+    name: 'Ladera Technology',
+    url: 'https://laderatechnology.com',
+    logo: './partners/ladera-logo.png', // white logo, shown on a dark panel
+    focus: 'SAP · Cloud · Data & AI · Cybersecurity',
+    text: 'Ladera Technology is an IT consulting firm with teams in India and the UK, specialising in SAP, cloud, data and AI, and cybersecurity. Together we deliver enterprise and SAP programmes with the depth of a large consultancy and the speed of a focused team.',
+  },
+]
+
+// Robot "Book a free consultation" chat sends requests by email via Web3Forms (free).
+// 1. Go to https://web3forms.com, enter hr@jskacpl.com and get the access key sent to that inbox.
+// 2. Add it as VITE_WEB3FORMS_KEY in Vercel. Requests then arrive at hr@jskacpl.com automatically.
+export const leadForm = {
+  // Set VITE_WEB3FORMS_KEY in Vercel (or in a local .env file). See .env.example.
+  accessKey: import.meta.env.VITE_WEB3FORMS_KEY || '',
+}
+
+// Floating robot assistant
+export const robot = {
+  side: 'right', // 'right' or 'left': where the robot starts
+  draggable: true, // desktop visitors can drag it to the other side
+}
