@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Send, Check, Loader2 } from 'lucide-react'
 import { company, leadForm } from '../data/site'
 
-const needs = ['Web or mobile app', 'AI agent or chatbot', 'Automation', 'UI / UX design', 'IoT or embedded', 'SAP / enterprise', 'IT or SAP resources for my team', 'Something else']
+const needs = ['Web or mobile app', 'AI agent or chatbot', 'Automation', 'UI / UX design', 'IoT or embedded', 'SAP / enterprise', 'IT, SAP or Microsoft resources', 'Something else']
 const times = ['Today', 'Tomorrow morning', 'Tomorrow evening', 'Any time this week']
 
 const isEmail = (v) => /^\S+@\S+\.\S+$/.test(v)

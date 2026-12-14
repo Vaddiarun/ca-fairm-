@@ -61,9 +61,9 @@ export const capabilities = [
     stack: 'Google Cloud · AWS · Docker · CI/CD · SMS & voice APIs',
   },
   {
-    name: 'IT & SAP skill pooling',
-    text: 'Need extra hands? We provide every role you need, from full-stack, mobile and AI engineers to SAP consultants, QA and DevOps. Pre-vetted, on contract or as a dedicated team, ready to start quickly and scaled up or down as you need.',
-    stack: 'Full-stack (React · Node.js · Java · Python · .NET) · Mobile · AI / ML · Data · SAP ABAP · FICO · MM · SD · Basis · QA · DevOps · UI / UX',
+    name: 'IT, SAP & Microsoft skill pooling',
+    text: 'Need extra hands? We provide every role you need, from full-stack, mobile and AI engineers to SAP and Microsoft consultants, QA and DevOps. Pre-vetted, on contract or as a dedicated team, ready to start quickly and scaled up or down as you need.',
+    stack: 'Full-stack (React · Node.js · Java · Python · .NET) · Mobile · AI / ML · Data · SAP ABAP · FICO · MM · SD · Basis · Microsoft Azure · Power BI · Power Platform · Dynamics 365 · SharePoint · QA · DevOps · UI / UX',
   },
 ]
 
@@ -147,6 +147,7 @@ export const briefs = [
   'Automated reminders, reports and follow-ups',
   'Two full-stack developers for six months',
   'SAP ABAP and FICO consultants for an S/4HANA rollout',
+  'A Power BI and Azure team for our reporting',
 ]
 
 export const approach = [

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { company, salesContact } from '../data/site'
 
-const interests = ['Web or mobile product', 'AI agent or chatbot', 'UI / UX design', 'IoT or embedded system', 'SAP or enterprise integration', 'Cloud & automation', 'IT / SAP skill pooling', 'Not sure yet']
+const interests = ['Web or mobile product', 'AI agent or chatbot', 'UI / UX design', 'IoT or embedded system', 'SAP or enterprise integration', 'Cloud & automation', 'IT / SAP / Microsoft skill pooling', 'Not sure yet']
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', interest: interests[0], message: '' })

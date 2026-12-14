@@ -2,6 +2,7 @@ import {
   Layers, Atom, Server, Coffee, Terminal, Hash, Smartphone, BrainCircuit, Database, Code2, Landmark,
   Package, ShoppingCart, Settings2, Bug, Infinity as InfinityIcon, Cloud, PenTool, ClipboardList, ChartColumn,
   Cpu, UserCheck, Users, Repeat, ArrowRight, FileText, Search, MessageSquare, Rocket,
+  CloudCog, ChartPie, AppWindow, Workflow, Building2, Share2, LayoutGrid, DatabaseZap, Bot, ShieldCheck,
 } from 'lucide-react'
 
 // Roles we can supply. Edit freely: label + icon.
@@ -14,6 +15,11 @@ const rowB = [
   ['SAP ABAP', Code2], ['SAP FICO', Landmark], ['SAP MM', Package], ['SAP SD', ShoppingCart], ['SAP Basis', Settings2],
   ['QA & testing', Bug], ['DevOps', InfinityIcon], ['UI / UX designers', PenTool], ['Project managers', ClipboardList],
   ['Business analysts', ChartColumn],
+]
+const rowC = [
+  ['Microsoft Azure', CloudCog], ['Power BI', ChartPie], ['Power Apps', AppWindow], ['Power Automate', Workflow],
+  ['Dynamics 365', Building2], ['SharePoint', Share2], ['Microsoft 365 & Teams', LayoutGrid], ['SQL Server', DatabaseZap],
+  ['Azure DevOps', InfinityIcon], ['Copilot Studio', Bot], ['Microsoft security (Entra / Intune)', ShieldCheck],
 ]
 
 const models = [
@@ -51,7 +57,7 @@ function Marquee({ items, reverse = false }) {
 }
 
 export const requestProfiles = () =>
-  window.dispatchEvent(new CustomEvent('jsk:book', { detail: { need: 'IT or SAP resources for my team' } }))
+  window.dispatchEvent(new CustomEvent('jsk:book', { detail: { need: 'IT, SAP or Microsoft resources' } }))
 
 export default function SkillPool() {
   return (
@@ -59,11 +65,11 @@ export default function SkillPool() {
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
           <div>
-            <p className="text-[15px] font-medium text-blue">IT & SAP skill pooling</p>
+            <p className="text-[15px] font-medium text-blue">IT, SAP & Microsoft skill pooling</p>
             <h2 className="mt-3 font-serif text-[34px] font-medium leading-[1.08] tracking-tight sm:text-[44px]">Need skilled people? We’ll staff your team.</h2>
           </div>
           <p className="max-w-xl text-[17px] leading-relaxed text-slate-600 lg:justify-self-end">
-            From full-stack developers to SAP consultants, we provide pre-vetted professionals who fit your stack,
+            From full-stack developers to SAP and Microsoft specialists, we provide pre-vetted professionals who fit your stack,
             your budget and your way of working, for a few months or for the long run.
           </p>
         </div>
@@ -71,9 +77,10 @@ export default function SkillPool() {
 
       {/* moving role strips: full width */}
       <div className="mt-14 space-y-3" aria-label="Roles we provide">
-        <span className="sr-only">{[...rowA, ...rowB].map(([l]) => l).join(', ')}</span>
+        <span className="sr-only">{[...rowA, ...rowB, ...rowC].map(([l]) => l).join(', ')}</span>
         <div aria-hidden="true"><Marquee items={rowA} /></div>
         <div aria-hidden="true"><Marquee items={rowB} reverse /></div>
+        <div aria-hidden="true"><Marquee items={rowC} /></div>
       </div>
 
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">

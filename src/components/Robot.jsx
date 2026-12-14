@@ -7,7 +7,7 @@ import BookingChat from './BookingChat'
 const sectionLines = {
   capabilities: 'Engineering, AI, design, IoT and SAP, all under one team.',
   work: 'Here are products our team has designed and built.',
-  'skill-pooling': 'Need extra people? We supply IT and SAP talent too.',
+  'skill-pooling': 'Need extra people? We supply IT, SAP and Microsoft talent too.',
   approach: 'Every project has a fixed scope, a fixed price and weekly demos.',
   partners: 'For large SAP programmes we work with Ladera Technology.',
   company: 'Meet the team behind JSK.',
