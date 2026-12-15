@@ -37,7 +37,7 @@ export default function BusinessServices() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto pt-8">
+                <div className="mt-auto flex flex-wrap gap-3 pt-8">
                   <button onClick={() => ask(svc.need)} className="inline-flex items-center gap-2 rounded-md bg-blue px-5 py-3 font-medium text-white transition-colors hover:bg-blue-dark">
                     Get a quote <ArrowRight size={17} aria-hidden="true" />
                   </button>

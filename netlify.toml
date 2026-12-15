@@ -1,0 +1,16 @@
+# Netlify setup (only needed if the domain is served by Netlify instead of Vercel)
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Old CA-site links keep working
+[[redirects]]
+  from = "/services/*"
+  to = "/ca-firm/services/:splat"
+  status = 301
+
+# Single-page app: every page is served by index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

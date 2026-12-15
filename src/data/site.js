@@ -25,7 +25,6 @@ export const nav = [
   { label: 'Work', href: '#work' },
   { label: 'Skill pooling', href: '#skill-pooling' },
   { label: 'Finance & manpower', href: '#business-services' },
-  { label: 'Partners', href: '#partners' },
   { label: 'Company', href: '#company' },
 ]
 
@@ -294,4 +293,17 @@ export const whatWeDo = [
   { id: 'iot', category: 'Connected devices', icon: 'Cpu', title: 'IoT & Embedded Systems', text: 'Firmware, sensors and connected devices, with the dashboards and alerts that turn data into decisions.', link: '#contact', image: '' },
   { id: 'staffing', category: 'Talent', icon: 'Users', title: 'IT, SAP & Microsoft Skill Pooling', text: 'Pre-vetted developers, SAP and Microsoft consultants, QA and DevOps on contract or as dedicated teams.', link: '#skill-pooling', image: '' },
   { id: 'business', category: 'Business services', icon: 'Calculator', title: 'Accounting, Finance & Manpower', text: 'Bookkeeping, GST, payroll and compliance, plus skilled and unskilled manpower for site, factory and office.', link: '#business-services', image: '' },
+]
+
+// Separate JSK solutions with their own pages. The CA & tax site (src/ca) is served at /ca-firm
+// and is reached only from the "CA & Tax" button in the menu and the footer link.
+export const solutions = [
+  {
+    id: 'ca',
+    name: 'JSK CA & Tax Services',
+    href: '/ca-firm',
+    tagline: 'Expert ITR filing, tax planning and compliance, handled end to end by qualified professionals on WhatsApp.',
+    items: ['Income tax & ITR filing', 'GST', 'ROC & MCA', 'Accounting', 'HR & payroll', 'Insurance', 'Loans'],
+    cta: 'Open CA & Tax Services',
+  },
 ]

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Logo from './Logo'
 import { company, nav, capabilities, businessServices } from '../data/site'
 
@@ -12,7 +13,7 @@ export default function Footer() {
         </div>
         <div>
           <p className="text-[14px] font-medium text-white">Company</p>
-          <ul className="mt-4 space-y-2.5 text-[15px]">{nav.map((n) => <li key={n.href}><a href={n.href} className="hover:text-white">{n.label}</a></li>)}<li><a href="#contact" className="hover:text-white">Contact</a></li></ul>
+          <ul className="mt-4 space-y-2.5 text-[15px]">{nav.map((n) => <li key={n.href}><a href={n.href} className="hover:text-white">{n.label}</a></li>)}<li><a href="#contact" className="hover:text-white">Contact</a></li><li><Link to="/ca-firm" className="hover:text-white">CA & Tax Services</Link></li></ul>
         </div>
         <div>
           <p className="text-[14px] font-medium text-white">Capabilities</p>

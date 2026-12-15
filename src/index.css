@@ -10,11 +10,34 @@
   --color-mist: #f3f4f7;
   --color-line: #e3e5ea;
   --color-night: #0d0e18;
+
+  /* CA & tax site (/ca-firm) colours and fonts */
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --color-navy-950: #04101F;
+  --color-navy-900: #081A33;
+  --color-navy-800: #0E2647;
+  --color-navy-700: #143562;
+  --color-navy-600: #1B4587;
+  --color-brand: #2E78E6;
+  --color-brand-700: #1A5BC2;
+  --color-brand-600: #2E78E6;
+  --color-brand-500: #4A8EF0;
+  --color-brand-400: #73AAF6;
+  --color-teal: #10B981;
+  --color-teal-500: #10B981;
+  --color-teal-400: #34D399;
+  --color-teal-300: #6EE7B7;
+  --color-gold: #D9A441;
+  --color-gold-400: #E2B45C;
+  --color-gold-300: #EDC97E;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body { @apply bg-white text-ink font-sans antialiased; overflow-x: clip; }
 ::selection { background: #1d2bd8; color: #fff; }
+button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+/* Tailwind v3 used gray-200 as the default border colour; the CA pages rely on that */
+@layer base { .ca-body *, .ca-body ::before, .ca-body ::after { border-color: var(--color-gray-200, currentColor); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

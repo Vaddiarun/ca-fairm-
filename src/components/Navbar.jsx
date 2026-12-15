@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import Logo from './Logo'
-import { nav } from '../data/site'
+import { Link } from 'react-router-dom'
+import { nav, solutions } from '../data/site'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -19,7 +20,10 @@ export default function Navbar() {
         <ul className="hidden items-center gap-9 md:flex">
           {nav.map((n) => <li key={n.href}><a href={n.href} className="text-[15px] text-slate-600 transition-colors hover:text-ink">{n.label}</a></li>)}
         </ul>
-        <a href="#contact" className="hidden rounded-md bg-ink px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-blue md:inline-block">Discuss a project</a>
+        <div className="hidden items-center gap-3 md:flex">
+          <Link to={solutions[0].href} className="rounded-md border border-[#d9a63a] px-4 py-2.5 text-[14px] font-medium text-[#8a6212] transition-colors hover:bg-[#d9a63a] hover:text-white">CA & Tax</Link>
+          <a href="#contact" className="rounded-md bg-ink px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-blue">Discuss a project</a>
+        </div>
         <button className="grid h-11 w-11 place-items-center md:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>
           {open ? <X /> : <Menu />}
         </button>
@@ -27,7 +31,8 @@ export default function Navbar() {
       {open && (
         <div className="border-t border-line px-5 pb-6 md:hidden">
           {nav.map((n) => <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="block border-b border-line py-3.5 text-base">{n.label}</a>)}
-          <a href="#contact" onClick={() => setOpen(false)} className="mt-5 block rounded-md bg-ink py-3 text-center font-medium text-white">Discuss a project</a>
+          <Link to={solutions[0].href} className="mt-5 block rounded-md border border-[#d9a63a] py-3 text-center font-medium text-[#8a6212]">CA & Tax Services</Link>
+          <a href="#contact" onClick={() => setOpen(false)} className="mt-3 block rounded-md bg-ink py-3 text-center font-medium text-white">Discuss a project</a>
         </div>
       )}
     </header>
