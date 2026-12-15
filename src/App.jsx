@@ -1,16 +1,18 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Vision from './components/Vision'
-import Capabilities from './components/Capabilities'
+import WhatWeDo from './components/WhatWeDo'
 import Work from './components/Work'
 import Briefs from './components/Briefs'
 import SkillPool from './components/SkillPool'
+import BusinessServices from './components/BusinessServices'
 import Approach from './components/Approach'
 import Company from './components/Company'
 import Partners from './components/Partners'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Robot from './components/Robot'
+import Intro from './components/Intro'
 
 export default function App() {
   return (
@@ -20,10 +22,11 @@ export default function App() {
       <main id="main">
         <Hero />
         <Vision />
-        <Capabilities />
+        <WhatWeDo />
         <Work />
         <Briefs />
         <SkillPool />
+        <BusinessServices />
         <Approach />
         <Partners />
         <Company />
@@ -31,6 +34,7 @@ export default function App() {
       </main>
       <Footer />
       <Robot />
+      <Intro />
     </>
   )
 }

@@ -5,9 +5,10 @@ import BookingChat from './BookingChat'
 
 // Lines the robot says when each section scrolls into view
 const sectionLines = {
-  capabilities: 'Engineering, AI, design, IoT and SAP, all under one team.',
+  'what-we-do': 'Software, AI, SAP, Microsoft, staffing, finance and manpower, all in one place.',
   work: 'Here are products our team has designed and built.',
   'skill-pooling': 'Need extra people? We supply IT, SAP and Microsoft talent too.',
+  'business-services': 'We also handle accounting, GST and manpower for you.',
   approach: 'Every project has a fixed scope, a fixed price and weekly demos.',
   partners: 'For large SAP programmes we work with Ladera Technology.',
   company: 'Meet the team behind JSK.',
@@ -16,7 +17,7 @@ const sectionLines = {
 
 const menu = [
   { label: 'Show me your work', href: '#work' },
-  { label: 'What can you build?', href: '#capabilities' },
+  { label: 'What can you build?', href: '#what-we-do' },
   { label: 'How does a project run?', href: '#approach' },
 ]
 

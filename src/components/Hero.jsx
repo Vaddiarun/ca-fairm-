@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { CourtLifeDashboard, GoHomeyyUser } from './Mockups'
 
-const disciplines = ['Full-stack engineering', 'AI agents & chatbots', 'UI / UX design', 'IoT & embedded', 'SAP & enterprise', 'Cloud & automation', 'IT, SAP & Microsoft skill pooling']
+const disciplines = ['Full-stack engineering', 'AI agents & chatbots', 'UI / UX design', 'IoT & embedded', 'SAP & enterprise', 'Cloud & automation', 'IT, SAP & Microsoft skill pooling', 'Accounting & finance', 'Manpower services']
 
 export default function Hero() {
   return (

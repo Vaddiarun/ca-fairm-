@@ -1,11 +1,10 @@
-import LogoMark from './LogoMark'
+import BrandLogo from './BrandLogo'
 
-// JSK logo: hexagon network symbol + JSK wordmark
+// Header / footer logo
 export default function Logo({ light = false }) {
   return (
-    <a href="#top" aria-label="JSK Associates Consulting, home" className="inline-flex items-center gap-2.5">
-      <LogoMark size={38} />
-      <span className={`font-logo text-[26px] font-bold leading-none tracking-[-0.03em] ${light ? 'text-white' : 'text-ink'}`}>JSK</span>
+    <a href="#top" aria-label="JSK Associates Consulting, home" className="inline-flex items-center">
+      <BrandLogo variant={light ? 'full' : 'mark'} light={light} className={light ? 'h-16 w-auto' : 'h-10 w-auto'} />
     </a>
   )
 }

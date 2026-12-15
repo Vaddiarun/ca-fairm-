@@ -21,10 +21,10 @@ export const company = {
 }
 
 export const nav = [
-  { label: 'Capabilities', href: '#capabilities' },
+  { label: 'What we do', href: '#what-we-do' },
   { label: 'Work', href: '#work' },
   { label: 'Skill pooling', href: '#skill-pooling' },
-  { label: 'Approach', href: '#approach' },
+  { label: 'Finance & manpower', href: '#business-services' },
   { label: 'Partners', href: '#partners' },
   { label: 'Company', href: '#company' },
 ]
@@ -225,7 +225,7 @@ export const visionSlides = [
       'From cloud platforms to **IoT devices and SAP integrations**, we build systems that stay fast, secure and reliable as your business grows.',
       'After launch we monitor, maintain and improve, and your **code, cloud and data always stay yours**.',
     ],
-    cta: { label: 'Our capabilities', href: '#capabilities' },
+    cta: { label: 'What we do', href: '#what-we-do' },
     main: './images/scale-main.jpg', mainAlt: 'A cloud connected to a phone, a chip, servers and a factory',
     small: './images/scale-small.jpg', smallAlt: 'An engineer checking a system monitoring dashboard next to an IoT board',
     art: 'cloud', smallArt: 'monitor',
@@ -233,3 +233,65 @@ export const visionSlides = [
 ]
 
 export const visionAutoplayMs = 6000 // time per slide
+
+// Non-IT business services. ("Technical manpower" is left out here because IT/SAP/Microsoft
+// staffing is already covered by the Skill pooling section.)
+export const businessServices = [
+  {
+    id: 'finance',
+    icon: 'Calculator',
+    name: 'Accounting & Finance Services',
+    intro: 'Accurate books, on-time filings and clear reports, so you always know where your money stands.',
+    items: [
+      'Bookkeeping & general accounting',
+      'Accounts payable & receivable',
+      'GST & TDS filing',
+      'Income tax & tax compliance',
+      'Payroll processing',
+      'Bank reconciliation',
+      'Financial reporting',
+      'Balance sheet preparation',
+      'Budgeting & financial planning',
+      'Audit & compliance support',
+      'Invoice & billing management',
+      'Tally, SAP FICO & Zoho Books',
+    ],
+    need: 'Accounting & finance services',
+  },
+  {
+    id: 'manpower',
+    icon: 'HardHat',
+    name: 'Manpower Management Services',
+    intro: 'Reliable people for your site, factory, warehouse or office, with attendance, compliance and supervision handled.',
+    items: [
+      'Manpower supply & deployment',
+      'Skilled & unskilled manpower',
+      'Industrial manpower services',
+      'Factory & production manpower',
+      'Warehouse & logistics manpower',
+      'Housekeeping & facility management',
+      'Office administration support',
+      'Construction manpower',
+      'Maintenance & operations support',
+      'Contract labour management',
+      'Workforce attendance management',
+      'Labour compliance & documentation',
+      'On-site workforce supervision',
+    ],
+    need: 'Manpower services',
+  },
+]
+
+// "What we do" image cards. Put photos in public/images/services/ and set image: './images/services/web.jpg'.
+// Leave image empty to show the built-in placeholder.
+export const whatWeDo = [
+  { id: 'web', category: 'Product engineering', icon: 'Code2', title: 'Web & Mobile Development', text: 'Full-stack web platforms, SaaS products and Android / iOS apps, built to run in production.', link: '#work', image: '' },
+  { id: 'ai', category: 'Artificial intelligence', icon: 'BrainCircuit', title: 'AI Agents & Automation', text: 'AI agents, chatbots and voice bots that answer, decide and act, plus automations that remove manual work.', link: '#work', image: '' },
+  { id: 'design', category: 'Experience design', icon: 'PenTool', title: 'UI / UX Design', text: 'Research, flows and polished interfaces that make complex products simple to use.', link: '#contact', image: '' },
+  { id: 'sap', category: 'Enterprise applications', icon: 'Boxes', title: 'SAP Consulting & Implementation', text: 'SAP S/4HANA, ABAP, Fiori and integrations of SAP with your web apps, CRMs and partners.', link: '#partners', image: '' },
+  { id: 'microsoft', category: 'Microsoft solutions', icon: 'LayoutGrid', title: 'Azure, Power BI & Power Platform', text: 'Azure cloud, Power BI dashboards, Power Apps, Power Automate, Dynamics 365 and SharePoint.', link: '#contact', image: '' },
+  { id: 'cloud', category: 'Cloud & infrastructure', icon: 'Cloud', title: 'Cloud & DevOps', text: 'Deployment, CI/CD, monitoring and cost-sensible cloud setups on Google Cloud, AWS and Azure.', link: '#contact', image: '' },
+  { id: 'iot', category: 'Connected devices', icon: 'Cpu', title: 'IoT & Embedded Systems', text: 'Firmware, sensors and connected devices, with the dashboards and alerts that turn data into decisions.', link: '#contact', image: '' },
+  { id: 'staffing', category: 'Talent', icon: 'Users', title: 'IT, SAP & Microsoft Skill Pooling', text: 'Pre-vetted developers, SAP and Microsoft consultants, QA and DevOps on contract or as dedicated teams.', link: '#skill-pooling', image: '' },
+  { id: 'business', category: 'Business services', icon: 'Calculator', title: 'Accounting, Finance & Manpower', text: 'Bookkeeping, GST, payroll and compliance, plus skilled and unskilled manpower for site, factory and office.', link: '#business-services', image: '' },
+]

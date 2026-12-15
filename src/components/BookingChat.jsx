@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Send, Check, Loader2 } from 'lucide-react'
 import { company, leadForm } from '../data/site'
 
-const needs = ['Web or mobile app', 'AI agent or chatbot', 'Automation', 'UI / UX design', 'IoT or embedded', 'SAP / enterprise', 'IT, SAP or Microsoft resources', 'Something else']
+const needs = ['Web or mobile app', 'AI agent or chatbot', 'Automation', 'UI / UX design', 'IoT or embedded', 'SAP / enterprise', 'IT, SAP or Microsoft resources', 'Accounting & finance', 'Manpower services', 'Something else']
 const times = ['Today', 'Tomorrow morning', 'Tomorrow evening', 'Any time this week']
 
 const isEmail = (v) => /^\S+@\S+\.\S+$/.test(v)
@@ -24,7 +24,9 @@ const baseOrder = ['name', 'contact', 'need', 'details', 'time']
 export default function BookingChat({ onBack, presetNeed = '' }) {
   // When opened from "Request profiles", the need is already known, so that question is skipped
   const order = presetNeed ? baseOrder.filter((k) => k !== 'need') : baseOrder
-  const firstQ = presetNeed ? 'Happy to help you find the right people. What’s your name?' : steps.name.q
+  const firstQ = !presetNeed ? steps.name.q
+    : presetNeed.startsWith('IT') ? 'Happy to help you find the right people. What’s your name?'
+    : `Happy to send you a quote for ${presetNeed.toLowerCase()}. What’s your name?`
   const [data, setData] = useState(presetNeed ? { need: presetNeed } : {})
   const [stepIdx, setStepIdx] = useState(0)
   const [msgs, setMsgs] = useState([{ from: 'bot', text: firstQ }])
@@ -100,7 +102,7 @@ export default function BookingChat({ onBack, presetNeed = '' }) {
       <div className="flex items-center gap-2 border-b border-line pb-3">
         <button onClick={onBack} className="grid h-9 w-9 place-items-center rounded-md text-slate-500 hover:bg-mist" aria-label="Back to menu"><ArrowLeft size={18} /></button>
         <div>
-          <p className="text-[15px] font-semibold leading-tight">{presetNeed ? 'Request profiles' : 'Book a free consultation'}</p>
+          <p className="text-[15px] font-semibold leading-tight">{!presetNeed ? 'Book a free consultation' : presetNeed.startsWith('IT') ? 'Request profiles' : 'Request a quote'}</p>
           <p className="text-[12px] text-slate-500">Takes under a minute</p>
         </div>
       </div>
@@ -144,7 +146,7 @@ export default function BookingChat({ onBack, presetNeed = '' }) {
             <label htmlFor="bot-input" className="sr-only">{typeof step.q === 'string' ? step.q : 'Your answer'}</label>
             <input
               id="bot-input" ref={input} value={value} onChange={(e) => { setValue(e.target.value); setError('') }}
-              placeholder={key === 'details' && presetNeed ? 'e.g. 2 React developers, 3+ years, 6 months' : step.placeholder} autoComplete={key === 'name' ? 'name' : 'off'}
+              placeholder={key === 'details' && presetNeed ? (presetNeed.startsWith('IT') ? 'e.g. 2 React developers, 3+ years, 6 months' : presetNeed.startsWith('Manpower') ? 'e.g. 20 warehouse staff in Hyderabad from Jan' : 'e.g. monthly GST filing and bookkeeping') : step.placeholder} autoComplete={key === 'name' ? 'name' : 'off'}
               className="min-w-0 flex-1 rounded-md border border-slate-300 px-3 py-2.5 text-[16px] outline-none focus:border-blue focus:ring-4 focus:ring-blue/15"
               aria-invalid={!!error} aria-describedby="bot-err"
             />

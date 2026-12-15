@@ -1,5 +1,5 @@
 import Logo from './Logo'
-import { company, nav, capabilities } from '../data/site'
+import { company, nav, capabilities, businessServices } from '../data/site'
 
 export default function Footer() {
   return (
@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-[1240px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <div>
           <Logo light />
-          <p className="mt-5 max-w-sm text-[15px] leading-relaxed">Software engineering, AI, design, embedded and SAP services for businesses in India and abroad.</p>
+          <p className="mt-5 max-w-sm text-[15px] leading-relaxed">Software, AI, SAP and Microsoft services, IT staffing, accounting and manpower solutions for businesses in India and abroad.</p>
           <p className="mt-5 text-[15px]"><a href={`mailto:${company.email}`} className="text-white hover:underline">{company.email}</a><br />{company.phone}<br /><span className="text-slate-500">HR & careers:</span> <a href={`mailto:${company.hrEmail}`} className="text-white hover:underline">{company.hrEmail}</a></p>
         </div>
         <div>
@@ -16,7 +16,7 @@ export default function Footer() {
         </div>
         <div>
           <p className="text-[14px] font-medium text-white">Capabilities</p>
-          <ul className="mt-4 space-y-2.5 text-[15px]">{capabilities.map((c) => <li key={c.name}><a href="#capabilities" className="hover:text-white">{c.name}</a></li>)}</ul>
+          <ul className="mt-4 space-y-2.5 text-[15px]">{capabilities.map((c) => <li key={c.name}><a href="#what-we-do" className="hover:text-white">{c.name}</a></li>)}{businessServices.map((b) => <li key={b.id}><a href="#business-services" className="hover:text-white">{b.name.replace(' Services', '')}</a></li>)}</ul>
         </div>
       </div>
       <div className="border-t border-white/10">
