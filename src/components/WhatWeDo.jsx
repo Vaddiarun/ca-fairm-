@@ -1,4 +1,5 @@
 import { Code2, BrainCircuit, PenTool, Boxes, LayoutGrid, Cloud, Cpu, Users, Calculator, ArrowUpRight } from 'lucide-react'
+import { useState } from 'react'
 import { whatWeDo } from '../data/site'
 
 const icons = { Code2, BrainCircuit, PenTool, Boxes, LayoutGrid, Cloud, Cpu, Users, Calculator }
@@ -12,6 +13,13 @@ function Placeholder({ icon }) {
       <Icon size={64} strokeWidth={1.25} className="relative text-white/85" aria-hidden="true" />
     </div>
   )
+}
+
+// Shows the card photo, or the placeholder if the photo is missing
+function CardImage({ src, icon }) {
+  const [failed, setFailed] = useState(false)
+  if (!src || failed) return <div className="h-full w-full transition-transform duration-500 group-hover:scale-105"><Placeholder icon={icon} /></div>
+  return <img src={src} alt="" onError={() => setFailed(true)} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
 }
 
 export default function WhatWeDo() {
@@ -34,9 +42,7 @@ export default function WhatWeDo() {
             <li key={s.id}>
               <a href={s.link} className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(13,14,24,.35)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue">
                 <div className="aspect-[4/3] overflow-hidden">
-                  {s.image
-                    ? <img src={s.image} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-                    : <div className="h-full w-full transition-transform duration-500 group-hover:scale-105"><Placeholder icon={s.icon} /></div>}
+                  <CardImage src={s.image} icon={s.icon} />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <p className="text-[12.5px] font-medium tracking-wide text-slate-500">

@@ -281,18 +281,19 @@ export const businessServices = [
   },
 ]
 
-// "What we do" image cards. Put photos in public/images/services/ and set image: './images/services/web.jpg'.
-// Leave image empty to show the built-in placeholder.
+// "What we do" image cards. Photos are free Unsplash images (Unsplash License: free for commercial use,
+// no credit required), loaded from Unsplash. To use your own photo instead, put it in public/images/services/
+// and set image to e.g. '/images/services/web.jpg'. If a photo can't load, the card shows its icon placeholder.
 export const whatWeDo = [
-  { id: 'web', category: 'Product engineering', icon: 'Code2', title: 'Web & Mobile Development', text: 'Full-stack web platforms, SaaS products and Android / iOS apps, built to run in production.', link: '#work', image: '' },
-  { id: 'ai', category: 'Artificial intelligence', icon: 'BrainCircuit', title: 'AI Agents & Automation', text: 'AI agents, chatbots and voice bots that answer, decide and act, plus automations that remove manual work.', link: '#work', image: '' },
-  { id: 'design', category: 'Experience design', icon: 'PenTool', title: 'UI / UX Design', text: 'Research, flows and polished interfaces that make complex products simple to use.', link: '#contact', image: '' },
-  { id: 'sap', category: 'Enterprise applications', icon: 'Boxes', title: 'SAP Consulting & Implementation', text: 'SAP S/4HANA, ABAP, Fiori and integrations of SAP with your web apps, CRMs and partners.', link: '#partners', image: '' },
-  { id: 'microsoft', category: 'Microsoft solutions', icon: 'LayoutGrid', title: 'Azure, Power BI & Power Platform', text: 'Azure cloud, Power BI dashboards, Power Apps, Power Automate, Dynamics 365 and SharePoint.', link: '#contact', image: '' },
-  { id: 'cloud', category: 'Cloud & infrastructure', icon: 'Cloud', title: 'Cloud & DevOps', text: 'Deployment, CI/CD, monitoring and cost-sensible cloud setups on Google Cloud, AWS and Azure.', link: '#contact', image: '' },
-  { id: 'iot', category: 'Connected devices', icon: 'Cpu', title: 'IoT & Embedded Systems', text: 'Firmware, sensors and connected devices, with the dashboards and alerts that turn data into decisions.', link: '#contact', image: '' },
-  { id: 'staffing', category: 'Talent', icon: 'Users', title: 'IT, SAP & Microsoft Skill Pooling', text: 'Pre-vetted developers, SAP and Microsoft consultants, QA and DevOps on contract or as dedicated teams.', link: '#skill-pooling', image: '' },
-  { id: 'business', category: 'Business services', icon: 'Calculator', title: 'Accounting, Finance & Manpower', text: 'Bookkeeping, GST, payroll and compliance, plus skilled and unskilled manpower for site, factory and office.', link: '#business-services', image: '' },
+  { id: 'web', category: 'Product engineering', icon: 'Code2', title: 'Web & Mobile Development', text: 'Full-stack web platforms, SaaS products and Android / iOS apps, built to run in production.', link: '#work', image: 'https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=900&h=675&q=70' },
+  { id: 'ai', category: 'Artificial intelligence', icon: 'BrainCircuit', title: 'AI Agents & Automation', text: 'AI agents, chatbots and voice bots that answer, decide and act, plus automations that remove manual work.', link: '#work', image: 'https://images.unsplash.com/photo-1644088379091-d574269d422f?auto=format&fit=crop&w=900&h=675&q=70' },
+  { id: 'design', category: 'Experience design', icon: 'PenTool', title: 'UI / UX Design', text: 'Research, flows and polished interfaces that make complex products simple to use.', link: '#contact', image: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=900&h=675&q=70' },
+  { id: 'sap', category: 'Enterprise applications', icon: 'Boxes', title: 'SAP Consulting & Implementation', text: 'SAP S/4HANA, ABAP, Fiori and integrations of SAP with your web apps, CRMs and partners.', link: '#partners', image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&h=675&q=70' },
+  { id: 'microsoft', category: 'Microsoft solutions', icon: 'LayoutGrid', title: 'Azure, Power BI & Power Platform', text: 'Azure cloud, Power BI dashboards, Power Apps, Power Automate, Dynamics 365 and SharePoint.', link: '#contact', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&h=675&q=70' },
+  { id: 'cloud', category: 'Cloud & infrastructure', icon: 'Cloud', title: 'Cloud & DevOps', text: 'Deployment, CI/CD, monitoring and cost-sensible cloud setups on Google Cloud, AWS and Azure.', link: '#contact', image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&h=675&q=70' },
+  { id: 'iot', category: 'Connected devices', icon: 'Cpu', title: 'IoT & Embedded Systems', text: 'Firmware, sensors and connected devices, with the dashboards and alerts that turn data into decisions.', link: '#contact', image: 'https://images.unsplash.com/photo-1562408590-e32931084e23?auto=format&fit=crop&w=900&h=675&q=70' },
+  { id: 'staffing', category: 'Talent', icon: 'Users', title: 'IT, SAP & Microsoft Skill Pooling', text: 'Pre-vetted developers, SAP and Microsoft consultants, QA and DevOps on contract or as dedicated teams.', link: '#skill-pooling', image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&h=675&q=70' },
+  { id: 'business', category: 'Business services', icon: 'Calculator', title: 'Accounting, Finance & Manpower', text: 'Bookkeeping, GST, payroll and compliance, plus skilled and unskilled manpower for site, factory and office.', link: '#business-services', image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&h=675&q=70' },
 ]
 
 // Separate JSK solutions with their own pages. The CA & tax site (src/ca) is served at /ca-firm
