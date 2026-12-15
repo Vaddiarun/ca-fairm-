@@ -1,8 +1,8 @@
-import { Code2, BrainCircuit, PenTool, Boxes, LayoutGrid, Cloud, Cpu, Users, Calculator, ArrowUpRight } from 'lucide-react'
+import { Code2, BrainCircuit, PenTool, Boxes, LayoutGrid, Cloud, Cpu, Users, Calculator, HeartPulse, ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 import { whatWeDo } from '../data/site'
 
-const icons = { Code2, BrainCircuit, PenTool, Boxes, LayoutGrid, Cloud, Cpu, Users, Calculator }
+const icons = { Code2, BrainCircuit, PenTool, Boxes, LayoutGrid, Cloud, Cpu, Users, Calculator, HeartPulse }
 
 // Shown until a real photo is set for the card
 function Placeholder({ icon }) {
@@ -10,7 +10,7 @@ function Placeholder({ icon }) {
   return (
     <div className="relative grid h-full w-full place-items-center bg-[linear-gradient(135deg,#0b1233_0%,#14206b_60%,#1d2bd8_100%)]">
       <div className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:28px_28px]" aria-hidden="true" />
-      <Icon size={64} strokeWidth={1.25} className="relative text-white/85" aria-hidden="true" />
+      <Icon size={36} strokeWidth={1.25} className="relative text-white/85" aria-hidden="true" />
     </div>
   )
 }
@@ -37,20 +37,20 @@ export default function WhatWeDo() {
           </p>
         </div>
 
-        <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
           {whatWeDo.map((s, i) => (
             <li key={s.id}>
-              <a href={s.link} className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(13,14,24,.35)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue">
+              <a href={s.link} className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-white transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(13,14,24,.35)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue">
                 <div className="aspect-[4/3] overflow-hidden">
                   <CardImage src={s.image} icon={s.icon} />
                 </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <p className="text-[12.5px] font-medium tracking-wide text-slate-500">
+                <div className="flex flex-1 flex-col p-3 sm:p-4">
+                  <p className="text-[9.5px] font-medium tracking-wide text-slate-500 sm:text-[11px]">
                     {String(i + 1).padStart(2, '0')} / {s.category.toUpperCase()}
                   </p>
-                  <h3 className="mt-2.5 font-serif text-[23px] font-medium leading-snug group-hover:text-blue">{s.title}</h3>
-                  <p className="mt-2.5 text-[15.5px] leading-relaxed text-slate-600">{s.text}</p>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[15px] font-medium text-blue">
+                  <h3 className="mt-1.5 font-serif text-[15px] font-medium leading-snug sm:mt-2 sm:text-[18px] group-hover:text-blue">{s.title}</h3>
+                  <p className="mt-1.5 text-[12.5px] leading-snug text-slate-600 sm:mt-2 sm:text-[14px] sm:leading-relaxed">{s.text}</p>
+                  <span className="mt-auto inline-flex items-center gap-1 pt-3 text-[13px] sm:gap-1.5 sm:pt-4 sm:text-[14px] font-medium text-blue">
                     Explore <ArrowUpRight size={17} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
                 </div>
