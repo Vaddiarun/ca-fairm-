@@ -13,11 +13,11 @@ export default function Footer() {
         </div>
         <div>
           <p className="text-[14px] font-medium text-white">Company</p>
-          <ul className="mt-4 space-y-2.5 text-[15px]">{nav.map((n) => <li key={n.href}><a href={n.href} className="hover:text-white">{n.label}</a></li>)}<li><a href="#contact" className="hover:text-white">Contact</a></li><li><Link to="/ca-firm" className="hover:text-white">CA & Tax Services</Link></li></ul>
+          <ul className="mt-4 space-y-2.5 text-[15px]">{nav.map((n) => <li key={n.href}><Link to={n.href} className="hover:text-white">{n.label}</Link></li>)}<li><Link to="/#contact" className="hover:text-white">Contact</Link></li><li><Link to="/ca-firm" className="hover:text-white">CA & Tax Services</Link></li></ul>
         </div>
         <div>
           <p className="text-[14px] font-medium text-white">Capabilities</p>
-          <ul className="mt-4 space-y-2.5 text-[15px]">{capabilities.map((c) => <li key={c.name}><a href="#what-we-do" className="hover:text-white">{c.name}</a></li>)}{businessServices.map((b) => <li key={b.id}><a href="#business-services" className="hover:text-white">{b.name.replace(' Services', '')}</a></li>)}</ul>
+          <ul className="mt-4 space-y-2.5 text-[15px]">{capabilities.map((c) => <li key={c.name}><Link to="/#what-we-do" className="hover:text-white">{c.name}</Link></li>)}{businessServices.map((b) => <li key={b.id}><Link to="/#business-services" className="hover:text-white">{b.name.replace(' Services', '')}</Link></li>)}</ul>
         </div>
       </div>
       <div className="border-t border-white/10">

@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom'
 import JskHome from './JskHome'
+import AboutPage from './AboutPage'
 
 // The CA & tax site is loaded only when someone opens /ca-firm
 const CaApp = lazy(() => import('./ca/CaApp'))
@@ -8,7 +9,17 @@ const CaApp = lazy(() => import('./ca/CaApp'))
 // Scroll to the top when moving between pages (but keep #section links working)
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
-  useEffect(() => { if (!hash) window.scrollTo(0, 0) }, [pathname, hash])
+  useEffect(() => {
+    if (!hash) { window.scrollTo(0, 0); return }
+    // Links like /#work from another page: wait for the section to render, then scroll to it
+    let tries = 0
+    const t = setInterval(() => {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
+      if (el) { el.scrollIntoView({ behavior: 'smooth' }); clearInterval(t) }
+      else if (++tries > 40) clearInterval(t)
+    }, 50)
+    return () => clearInterval(t)
+  }, [pathname, hash])
   return null
 }
 
@@ -24,6 +35,7 @@ export default function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<JskHome />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route
           path="/ca-firm/*"
           element={

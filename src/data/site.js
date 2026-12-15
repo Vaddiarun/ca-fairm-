@@ -8,7 +8,7 @@ export const company = {
   legalName: 'JSK Associates Consulting Private Limited',
   cin: 'U70200TS2026PTC211634',
   founded: 2026,
-  email: 'jska.cpl@gmail.com',
+  email: 'harikishore@jskacpl.com',
   hrEmail: 'hr@jskacpl.com',
   phone: '+91 90301 58713', // TODO: confirm this is the client-enquiry number
   phoneHref: 'tel:+919030158713',
@@ -21,11 +21,11 @@ export const company = {
 }
 
 export const nav = [
-  { label: 'What we do', href: '#what-we-do' },
-  { label: 'Work', href: '#work' },
-  { label: 'Skill pooling', href: '#skill-pooling' },
-  { label: 'Finance & manpower', href: '#business-services' },
-  { label: 'Company', href: '#company' },
+  { label: 'What we do', href: '/#what-we-do' },
+  { label: 'Work', href: '/#work' },
+  { label: 'Skill pooling', href: '/#skill-pooling' },
+  { label: 'Finance & manpower', href: '/#business-services' },
+  { label: 'About us', href: '/about' },
 ]
 
 export const capabilities = [
@@ -171,7 +171,7 @@ export const partners = [
   {
     name: 'Ladera Technology',
     url: 'https://laderatechnology.com',
-    logo: './partners/ladera-logo.png', // white logo, shown on a dark panel
+    logo: '/partners/ladera-logo.png', // white logo, shown on a dark panel
     focus: 'SAP · Cloud · Data & AI · Cybersecurity',
     text: 'Ladera Technology is an IT consulting firm with teams in India and the UK, specialising in SAP, cloud, data and AI, and cybersecurity. Together we deliver enterprise and SAP programmes with the depth of a large consultancy and the speed of a focused team.',
   },
@@ -202,7 +202,7 @@ export const visionSlides = [
       'JSK Associates Consulting is a **hands-on technology partner** for businesses that want software to drive real results. With skills across full-stack development, AI, UI/UX, IoT and SAP, we turn a rough idea into a product your customers actually use.',
       'We keep things simple: a clear plan, a fixed price, a working demo every week, and a team that stays with you after launch.',
     ],
-    cta: { label: 'About us', href: '#company' },
+    cta: { label: 'About us', href: '/about' },
     main: './images/vision-main.jpg', mainAlt: 'Growth path with milestones reaching a goal', mainPos: '60% 50%',
     small: './images/vision-small.jpg', smallAlt: 'A software team working together',
     art: 'growth', smallArt: 'ship',

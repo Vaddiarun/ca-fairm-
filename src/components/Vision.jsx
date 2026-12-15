@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { visionSlides, visionAutoplayMs } from '../data/site'
 import { GrowthArt, ShipArt, AiArt, ChatArt, CloudArt, MonitorArt } from './VisionArt'
 
@@ -101,9 +102,9 @@ export default function Vision() {
                   <h2 className="font-serif text-[36px] font-medium leading-[1.06] tracking-tight sm:text-[48px]">{s.title}</h2>
                   {s.text.map((p) => <p key={p} className="mt-5 text-[17px] leading-relaxed text-slate-600"><Rich text={p} /></p>)}
                   {s.cta && (
-                    <a href={s.cta.href} className="mt-9 inline-flex items-center gap-2 rounded-md bg-blue px-6 py-3.5 font-medium text-white transition-colors hover:bg-blue-dark">
+                    <Link to={s.cta.href} className="mt-9 inline-flex items-center gap-2 rounded-md bg-blue px-6 py-3.5 font-medium text-white transition-colors hover:bg-blue-dark">
                       {s.cta.label} <ArrowUpRight size={18} aria-hidden="true" />
-                    </a>
+                    </Link>
                   )}
                 </div>
               </div>
